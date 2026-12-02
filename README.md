@@ -2,6 +2,13 @@
 
 Articles by [Serhii Aleksandrov](https://github.com/AlexSergey). Newest first.
 
+## Fresher
+
+A free, open-source macOS disk cleaner with a Rust core and a Tauri 2 shell: it explains where the disk space went,
+with a danger level on every category. The posts are in [`fresher/`](./fresher/).
+
+- 2026-12-02 - [Fresher: How I built an open-source Mac cleaner in Rust and TypeScript with Claude](./fresher/1-fresher-how-i-built-an-open-source-mac-cleaner-in-rust-and-typescript-with-claude.md)
+
 ## OpenSA
 
 An open-source game engine built compatible with RenderWare (the tech behind GTA San Andreas), running in the
