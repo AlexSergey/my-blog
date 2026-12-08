@@ -28,9 +28,7 @@ It became clear that I needed a good Mac cleaner. But the existing ones turned o
 
 **Privacy** - some free ones didn't suit me either: they talked to external servers, for example to check for updates or to send telemetry. I wanted a fully local tool that doesn't touch the network at all.
 
-**Safety** - cleaning a file system is a potentially dangerous operation, so it needs special care. You have to act like a surgeon: precisely, predictably and with minimal risk of error. While googling different tools, I came across this thread:
-[issue](https://github.com/bysiber/cleardisk/issues/27)
-In one of these discussions I found a case where an open-source utility deleted a user's data with no way to recover it. After that I was even more convinced that safe deletion had to be one of the top priorities.
+**Safety** - cleaning a file system is a potentially dangerous operation, so it needs special care. You have to act like a surgeon: precisely, predictably and with minimal risk of error. While googling different tools, I noticed a case where an open-source utility deleted a user's data with no way to recover it: [issue](https://github.com/bysiber/cleardisk/issues/27). After that I was even more convinced that safe deletion had to be one of the top priorities.
 
 **Understanding** - when I used paid tools, I didn't understand what was taking the space (an Others tab of 100 GB explains nothing). Besides, I lacked transparency: it was unclear which files took the space, what exactly would be removed and how safe that was.
 
@@ -49,9 +47,9 @@ Before starting development, I set the goals my app had to follow:
 **Safe deletion**. The user must understand the consequences of every action. For that, every finding is classified by risk level:
 
 - **Safe** - comes back by itself (logs, DerivedData).
-- **Low** - caches and temporary data that can usually be removed safely.
-- **Medium** - developer tools' data that may be needed again, but can usually be restored.
-- **High** - user files and data whose removal can lead to permanent loss.
+- **Usually safe** - caches and temporary data that can usually be removed safely.
+- **Look before removing** - developer tools' data that may be needed again, but can usually be restored.
+- **Only if you are sure** - user files and data whose removal can lead to permanent loss.
 
 The risk level is set by the kind of data and the consequences of removing it, not only by the size or age of the files. Before anything is removed, the user must be able to review the list of selected files and confirm the operation. By default the app doesn't delete files permanently, it moves them to the macOS Trash. That way the data can be restored if the user removed something important by accident.
 
@@ -135,7 +133,7 @@ An important role is played by CLAUDE.md - the main document with instructions a
 
 **Planning** - probably the most important section. I use Spec-Driven Development, so planning becomes the basis of development. A plan has to take into account the architecture, constraints, dependencies and the expected result. In effect it's the single source of truth for implementing a task.
 
-Planning. When writing a plan, it works best to use the Given / When / Then template. You describe what you have now, what you want to do and what you want to get.
+When writing a plan, it works best to use the Given / When / Then template. You describe what you have now, what you want to do and what you want to get.
 
 For planning and development I use the Superpowers plugin. It adds extra stages to the workflow: working out the requirements, planning, implementation and review.
 
@@ -153,11 +151,14 @@ I had never released my own macOS software before, so I didn't know this require
 
 Setting up the account took almost a whole day, and configuring signing and wiring it into CI/CD took more time.
 
-After an extra security audit with Claude and final testing, I released the first version of Fresher. Now I'm collecting feedback from users and planning the app's further development.
+The project is actively developing now, and I'm collecting feedback from users. If you have ideas about what Fresher is missing, which features it should have or how the existing ones could be improved, I'll be very glad to hear them!
 
 My goal is to make a truly useful tool for developers who, like me, keep running out of disk space.
 
-If you have ideas about what Fresher is missing, which features it should have or how the existing ones could be improved, I'll be very glad to hear your feedback!
+brew:
+```
+brew install --cask alexsergey/tap/fresher
+```
 
 Site:
 [https://getfresher.app/](https://getfresher.app/)
